@@ -1,1 +1,425 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artistry | Art & Craft Supply Store</title>
+  <meta name="description"
+    content="Artistry is your creative hub for painting, drawing, sculpting, and crafting supplies. Explore beginner kits and workshops.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#C86D3C">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Artistry",
+    "description": "Art & Craft Supply Store",
+    "url": "https://example.com"
+  }
+  </script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">
+        <i class="ph-fill ph-palette"></i> Artistry
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="workshops.html" class="nav-link">Workshops</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle desktop-theme-toggle" aria-label="Toggle Theme">
+          <i class="ph ph-moon"></i>
+        </button>
+        <button class="icon-btn rtl-toggle desktop-theme-toggle" aria-label="Toggle RTL">
+          <i class="ph ph-arrows-left-right"></i>
+        </button>
+        <a href="login.html" class="btn btn-primary nav-cta" style="padding: 8px 20px;">Login</a>
+        <button class="icon-btn menu-toggle" aria-label="Open Menu">
+          <i class="ph ph-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="nav-overlay"></div>
+  <aside class="nav-drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="nav-logo">
+        <i class="ph-fill ph-palette"></i> Artistry
+      </a>
+      <button class="icon-btn close-drawer" aria-label="Close Menu">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-toggles">
+      <button class="icon-btn theme-toggle" aria-label="Toggle Theme">
+        <i class="ph ph-moon"></i>
+      </button>
+      <button class="icon-btn rtl-toggle" aria-label="Toggle RTL">
+        <i class="ph ph-arrows-left-right"></i>
+      </button>
+    </div>
+
+    <nav class="drawer-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="home2.html" class="nav-link">Home 2</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="workshops.html" class="nav-link">Workshops</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="drawer-actions">
+      <a href="login.html" class="btn btn-primary">Login</a>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="section hero-section">
+    <!-- Abstract SVG Blobs -->
+    <svg class="blob-shape" style="top:-10%; left:-5%; width:50vw; fill:var(--clr-primary);" viewBox="0 0 200 200"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,81.1,-46.3C90.4,-33.5,96,-18.1,95.5,-2.9C95,12.2,88.4,27.1,79.5,40.1C70.6,53.1,59.4,64.2,46.1,72.3C32.8,80.4,17.4,85.5,1.9,82.3C-13.6,79,-29,67.4,-43.3,58C-57.6,48.6,-70.7,41.4,-78.9,30.3C-87.1,19.2,-90.4,4.2,-87.3,-9.2C-84.2,-22.6,-74.7,-34.4,-64.1,-43.8C-53.5,-53.2,-41.8,-60.2,-29.6,-68.6C-17.4,-77,-4.7,-86.8,7.9,-85.4C20.5,-84,30.6,-83.6,44.7,-76.4Z"
+        transform="translate(100 100)" />
+    </svg>
+    <svg class="blob-shape" style="bottom:10%; right:-10%; width:40vw; fill:var(--clr-accent);" viewBox="0 0 200 200"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M38.8,-65.4C52.6,-56.9,67.7,-50.2,76.5,-38.7C85.3,-27.2,87.8,-11,85,-1.3C82.2,8.4,74.1,23.5,65.3,37.3C56.5,51.1,47,63.6,34.4,70.6C21.8,77.6,6.1,79.1,-7.7,75.1C-21.5,71.1,-33.4,61.6,-45.3,51.9C-57.2,42.2,-69.1,32.3,-74.8,20.1C-80.5,7.9,-80,-6.6,-74.6,-18.6C-69.2,-30.6,-58.9,-40.1,-47.5,-49.2C-36.1,-58.3,-23.6,-67,-9.6,-72.2C4.4,-77.4,18.8,-79.1,38.8,-65.4Z"
+        transform="translate(100 100)" />
+    </svg>
+
+    <div class="container text-center">
+      <span class="eyebrow hero-anim-fade-up">Est. 2014 &middot; Artist Owned</span>
+      <h1 class="hero-anim-fade-up">Fuel Your <span style="color:var(--clr-primary);">Creative</span> Spark</h1>
+      <p class="subtext hero-anim-fade-up hero-anim-delay-1">Discover premium, hand-crafted art &amp; craft supplies for
+        every medium. Whether you paint, sculpt, draw, or craft — we have what you need to make your masterpiece.</p>
+      <div class="hero-anim-fade-up hero-anim-delay-2"
+        style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+        <a href="shop.html" class="btn btn-primary">Shop Supplies</a>
+        <a href="workshops.html" class="btn btn-secondary">Explore Workshops</a>
+      </div>
+
+      <div class="stat-row hero-anim-fade-up hero-anim-delay-2">
+        <div class="stat">
+          <div class="stat-value"><span class="count-up" data-count-to="1200" data-count-delay="450">0</span>+</div>
+          <div class="stat-label">Curated Products</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span class="count-up" data-count-to="48" data-count-delay="550">0</span></div>
+          <div class="stat-label">Studio Workshops</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span class="count-up" data-count-to="4.9" data-count-decimals="1" data-count-delay="650">0.0</span><span style="font-size:1.25rem;">/5</span></div>
+          <div class="stat-label">Artist Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Medium -->
+  <section class="section">
+    <div class="container text-center">
+      <span class="eyebrow">Browse the Studio</span>
+      <h2>Shop by Medium</h2>
+      <p class="section-subtitle">Find the perfect tools and materials curated for your favorite art form.</p>
+
+      <div class="grid-4">
+        <!-- Card 1 -->
+        <a href="shop.html?medium=painting" class="card" style="text-decoration:none;">
+          <img src="assets/images/shop-painting.jpg" alt="Painting supplies">
+          <div class="card-content">
+            <h3 class="card-title">Painting</h3>
+            <p class="card-desc">Acrylics, oils, watercolors, and premium canvases.</p>
+          </div>
+        </a>
+        <!-- Card 2 -->
+        <a href="shop.html?medium=drawing" class="card" style="text-decoration:none;">
+          <img src="assets/images/shop-drawing.jpg" alt="Drawing supplies">
+          <div class="card-content">
+            <h3 class="card-title">Drawing</h3>
+            <p class="card-desc">Graphite, charcoal, pastels, and sketchbooks.</p>
+          </div>
+        </a>
+        <!-- Card 3 -->
+        <a href="shop.html?medium=sculpting" class="card" style="text-decoration:none;">
+          <img src="assets/images/shop-sculpting.jpg" alt="Sculpting tools">
+          <div class="card-content">
+            <h3 class="card-title">Sculpting</h3>
+            <p class="card-desc">Clay, ceramics, modeling tools, and glazes.</p>
+          </div>
+        </a>
+        <!-- Card 4 -->
+        <a href="shop.html?medium=crafting" class="card" style="text-decoration:none;">
+          <img src="assets/images/shop-crafting.jpg" alt="Crafting materials">
+          <div class="card-content">
+            <h3 class="card-title">Crafting</h3>
+            <p class="card-desc">Papercraft, yarns, adhesives, and resin kits.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beginner Kit Bundles -->
+  <section class="section" id="kits"
+    style="background-color: var(--clr-surface-2); border-block: 1px solid var(--clr-border);">
+    <div class="container text-center">
+      <span class="eyebrow">Ready to Create</span>
+      <h2>Beginner Kit Bundles</h2>
+      <p class="section-subtitle">Curated starter kits to launch your creative journey with confidence.</p>
+
+      <div class="grid-3">
+        <!-- Kit 1 -->
+        <div class="card">
+          <span class="badge">Best Seller</span>
+          <img src="assets/images/kit-watercolor.jpg" alt="Watercolor Starter Kit">
+          <div class="card-content">
+            <h3 class="card-title">Watercolor Explorer Kit</h3>
+            <p class="card-desc">Includes 12-pan set, 3 detail brushes, cold-press block, and mixing palette.</p>
+            <div class="card-price">$45.00</div>
+            <!-- Payment placeholder -->
+            <button class="btn btn-primary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+        <!-- Kit 2 -->
+        <div class="card">
+          <img src="assets/images/kit-sketching.jpg" alt="Sketching Pro Bundle">
+          <div class="card-content">
+            <h3 class="card-title">Sketching Pro Bundle</h3>
+            <p class="card-desc">Graphite set (2H-8B), charcoal sticks, kneaded erasers, and premium sketchbook.</p>
+            <div class="card-price">$38.00</div>
+            <button class="btn btn-primary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+        <!-- Kit 3 -->
+        <div class="card">
+          <img src="assets/images/kit-polymer-clay.jpg" alt="Polymer Clay Starter">
+          <div class="card-content">
+            <h3 class="card-title">Polymer Clay Starter</h3>
+            <p class="card-desc">10 basic colors, modeling tool set, acrylic roller, and a small baking tray.</p>
+            <div class="card-price">$52.00</div>
+            <button class="btn btn-primary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <!-- Photo: Khara Woods on Unsplash — https://unsplash.com/photos/KR84RpMCb0w -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-banner section-ink">
+        <div class="cta-banner-content">
+          <span class="eyebrow" style="color:var(--clr-accent);">New Here?</span>
+          <h2>Take 15% Off Your First Order</h2>
+          <p class="section-subtitle">Join the studio list for a welcome discount, early access to workshop seats, and
+            technique guides from the artists behind the counter.</p>
+          <div class="cta-banner-actions">
+            <a href="shop.html" class="btn btn-primary">Shop Supplies</a>
+            <a href="register.html" class="btn btn-secondary">Create an Account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshops & Events -->
+  <section class="section">
+    <div class="container text-center">
+      <span class="eyebrow">Learn With Us</span>
+      <h2>Workshops &amp; Events</h2>
+      <p class="section-subtitle">Learn new techniques, meet local artists, and get hands-on in our studio.</p>
+
+      <div class="grid-2">
+        <!-- Event 1 -->
+        <div class="card card-split">
+          <img src="assets/images/workshop-painting.jpg" alt="Painting class">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-primary); color:white;">In-Store</span>
+            <h3 class="card-title">Abstract Acrylics Masterclass</h3>
+            <p class="card-desc">Sat, Oct 14 • 1:00 PM<br>Medium: Painting • 4 Spots Left</p>
+            <a href="workshops.html" class="btn btn-secondary" style="padding:10px 22px;">Reserve Spot</a>
+          </div>
+        </div>
+        <!-- Event 2 -->
+        <div class="card card-split">
+          <img src="assets/images/workshop-clay.jpg" alt="Pottery class">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-secondary); color:white;">Online</span>
+            <h3 class="card-title">Intro to Handbuilding Clay</h3>
+            <p class="card-desc">Sun, Oct 15 • 3:00 PM<br>Medium: Sculpting • 12 Spots Left</p>
+            <a href="workshops.html" class="btn btn-secondary" style="padding:10px 22px;">Reserve Spot</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center" style="margin-top:var(--space-4);">
+        <a href="workshops.html" class="btn btn-primary">View All Workshops</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section-ink">
+    <div class="container text-center">
+      <span class="eyebrow" style="color:var(--clr-accent);">Testimonials</span>
+      <h2>What Our Artists Say</h2>
+      <p class="section-subtitle">Real stories from the Artistry community.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-content">
+            <div class="rating" aria-label="Rated 5 out of 5">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="card-desc" style="font-size:1rem;">“The Watercolor Explorer Kit was exactly what
+              I needed to start painting again. High quality and beautifully packaged.”</p>
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:auto;">
+              <img src="assets/images/testimonial-elena.jpg" alt="Elena R."
+                style="width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0;">
+              <div>
+                <h4 style="margin:0; font-size:0.9375rem;">Elena R.</h4>
+                <span style="font-size:0.8125rem; opacity:0.6;">Watercolourist</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="rating" aria-label="Rated 5 out of 5">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="card-desc" style="font-size:1rem;">“Attended the in-store abstract class and
+              loved it. The instructor was amazing and the vibe of the store is incredibly inspiring.”</p>
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:auto;">
+              <img src="assets/images/testimonial-marcus.jpg" alt="Marcus T."
+                style="width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0;">
+              <div>
+                <h4 style="margin:0; font-size:0.9375rem;">Marcus T.</h4>
+                <span style="font-size:0.8125rem; opacity:0.6;">Workshop Regular</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-content">
+            <div class="rating" aria-label="Rated 5 out of 5">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="card-desc" style="font-size:1rem;">“Artistry has the best selection of
+              sketchbooks and unique pens in town. It's my go-to place every weekend.”</p>
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:auto;">
+              <img src="assets/images/testimonial-sarah.jpg" alt="Sarah P."
+                style="width:40px; height:40px; border-radius:50%; object-fit:cover; flex-shrink:0;">
+              <div>
+                <h4 style="margin:0; font-size:0.9375rem;">Sarah P.</h4>
+                <span style="font-size:0.8125rem; opacity:0.6;">Illustrator</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo">
+            <i class="ph-fill ph-palette"></i> Artistry
+          </a>
+          <p style="color:var(--clr-text-muted); margin-bottom:var(--space-3);">Your creative hub for premium supplies
+            and inspiring workshops. Find your medium and let your creativity flow.</p>
+          <div class="social-links">
+            <a href="#" class="icon-btn" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Pinterest"><i class="ph-fill ph-pinterest-logo"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Shop</h3>
+          <div class="footer-links">
+            <a href="shop.html?medium=painting">Painting</a>
+            <a href="shop.html?medium=drawing">Drawing</a>
+            <a href="shop.html?medium=sculpting">Sculpting</a>
+            <a href="shop.html?medium=crafting">Crafting</a>
+            <a href="index.html#kits">Starter Kits</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="about.html">Our Story</a>
+            <a href="workshops.html">Workshops</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p style="color:var(--clr-text-muted); margin-bottom:var(--space-2); font-size:0.95rem;">Subscribe for
+            creative tips and workshop announcements.</p>
+          <!-- Mailchimp Placeholder -->
+          <form class="newsletter-form validate-form" novalidate>
+            <div class="input-group">
+              <input type="email" class="input" placeholder="Email address" required aria-label="Email Address">
+              <button type="submit" class="btn btn-primary" style="padding: 12px 16px;"><i
+                  class="ph ph-paper-plane-right"></i></button>
+            </div>
+            <div class="form-error"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Artistry Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Analytics Placeholder -->
+  <!-- GA_TAG -->
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

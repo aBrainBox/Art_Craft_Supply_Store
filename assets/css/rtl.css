@@ -1,0 +1,126 @@
+[dir="rtl"] {
+  /* Flip Nav Drawer */
+  .nav-drawer {
+    right: auto;
+    left: -100%;
+    border-left: none;
+    border-right: 1px solid var(--clr-border);
+    transition: left 0.5s var(--ease-out-expo);
+  }
+  .nav-drawer.active {
+    right: auto;
+    left: 0;
+  }
+
+  /* Text Alignments */
+  .footer-col h3, .form-group label, .form-error {
+    text-align: right;
+  }
+
+  .split-body,
+  .split-body h2,
+  .split-body h3,
+  .split-body p,
+  .split-body .section-subtitle {
+    text-align: right;
+  }
+  .split-body .section-subtitle {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  /* Auth page toggles mirror to the opposite corner */
+  .auth-toggles {
+    right: auto;
+    left: var(--space-3);
+  }
+
+  /* Password toggle moves to the trailing edge */
+  .password-field .input {
+    padding-right: 18px;
+    padding-left: 48px;
+  }
+  .password-toggle {
+    right: auto;
+    left: 6px;
+  }
+
+  /* FAQ copy reads from the trailing edge */
+  .faq-list {
+    text-align: right;
+  }
+
+  /* Explore arrow and its underline mirror */
+  .explore-link i {
+    transform: scaleX(-1);
+  }
+  .card:hover .explore-link i,
+  .explore-link:hover i {
+    transform: scaleX(-1) translateX(5px);
+  }
+  .explore-link::after {
+    left: auto;
+    right: 0;
+  }
+
+  /* Read More arrow points the other way, and slides that way on hover */
+  .read-more i {
+    transform: scaleX(-1);
+  }
+  .card:hover .read-more i,
+  .read-more:hover i {
+    transform: scaleX(-1) translateX(4px);
+  }
+
+  /* Timeline rail and dots move to the trailing edge */
+  .timeline {
+    border-left: none;
+    border-right: 2px solid var(--clr-primary);
+  }
+  .timeline-item {
+    padding-left: 20px;
+    padding-right: 26px;
+  }
+  .timeline-item::before {
+    left: auto;
+    right: -9px;
+  }
+  .timeline-year,
+  .timeline-desc {
+    text-align: right;
+  }
+  .timeline-item:hover .timeline-year,
+  .timeline-item:hover .timeline-desc {
+    transform: translateX(-6px);
+  }
+
+  /* CTA banner: copy moves to the right, so the ink wash follows it */
+  /* Floating card badge mirrors to the opposite corner */
+  .card > .badge {
+    left: auto;
+    right: 14px;
+  }
+
+  /* Drawer link underline grows from the trailing edge */
+  .drawer-links .nav-link::after {
+    left: auto;
+    right: 0;
+  }
+
+  /* Footer link hover slides the other way */
+  .footer-links a:hover {
+    transform: translateX(-4px);
+  }
+
+  /* Margins/Padding for flex items */
+  .auth-divider::before { margin-right: 0; margin-left: 1em; }
+  .auth-divider::after { margin-left: 0; margin-right: 1em; }
+
+  /* Reset logo icon gap */
+  .nav-logo i {
+    transform: scaleX(-1);
+  }
+  .nav-logo:hover i {
+    transform: scaleX(-1) rotate(12deg);
+  }
+}

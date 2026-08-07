@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Artistry</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#C86D3C">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="auth-page-body">
+
+  <div class="auth-page">
+    <div class="auth-toggles">
+      <button class="icon-btn theme-toggle" aria-label="Toggle Theme"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle" aria-label="Toggle RTL"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+    <div class="card auth-card hero-anim-fade-up">
+      <a href="index.html" class="auth-logo">
+        <i class="ph-fill ph-palette"></i> Artistry
+      </a>
+      
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Login to manage your orders and workshop bookings.</p>
+
+      <form action="#" method="POST" class="validate-form auth-form" novalidate style="width:100%;">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" class="input" placeholder="you@example.com" required>
+          <div class="form-error">Invalid email address</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input type="password" id="password" name="password" class="input" placeholder="Enter your password"
+              required>
+            <button type="button" class="password-toggle" data-target="password" aria-label="Show password"
+              aria-pressed="false">
+              <i class="ph ph-eye"></i>
+            </button>
+          </div>
+          <div class="form-error">Password must be at least 8 characters</div>
+        </div>
+
+        <div class="auth-options">
+          <label class="checkbox">
+            <input type="checkbox" name="remember">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="auth-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+
+      <button class="btn btn-social">
+        <svg class="social-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <path fill="#EA4335"
+            d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+          <path fill="#4285F4"
+            d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+          <path fill="#FBBC05"
+            d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+          <path fill="#34A853"
+            d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+        </svg>
+        Continue with Google
+      </button>
+      <button class="btn btn-social">
+        <i class="ph-fill ph-apple-logo"></i> Continue with Apple
+      </button>
+
+      <p class="auth-footnote">
+        Don't have an account? <a href="register.html" class="auth-link">Register here</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

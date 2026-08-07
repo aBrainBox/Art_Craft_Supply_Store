@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Supplies | Artistry</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#C86D3C">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <!-- Header Snippet -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo"><i class="ph-fill ph-palette"></i> Artistry</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="shop.html" class="nav-link active">Shop</a>
+        <a href="workshops.html" class="nav-link">Workshops</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle desktop-theme-toggle"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn rtl-toggle desktop-theme-toggle"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-cta" style="padding: 8px 20px;">Login</a>
+        <button class="icon-btn menu-toggle"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-overlay"></div>
+  <aside class="nav-drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="nav-logo"><i class="ph-fill ph-palette"></i> Artistry</a>
+      <button class="icon-btn close-drawer"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="drawer-toggles">
+      <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="home2.html" class="nav-link">Home 2</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="shop.html" class="nav-link active">Shop</a>
+      <a href="workshops.html" class="nav-link">Workshops</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="drawer-actions"><a href="login.html" class="btn btn-primary">Login</a></div>
+  </aside>
+
+  <div class="page-header">
+    <div class="hero-floats" aria-hidden="true">
+      <i class="ph-fill ph-palette"></i>
+      <i class="ph-fill ph-paint-brush"></i>
+      <i class="ph-fill ph-drop"></i>
+      <i class="ph-fill ph-paint-bucket"></i>
+      <i class="ph-fill ph-pencil"></i>
+      <i class="ph-fill ph-eyedropper"></i>
+    </div>
+    <div class="container hero-anim-fade-up">
+      <h1>Shop Supplies</h1>
+      <p class="subtext" style="margin-bottom:0;">Browse our curated selection of high-quality tools for every medium.
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container hero-anim-fade-up hero-anim-delay-1">
+
+      <!-- Filters (Client-side placeholder) -->
+      <div class="shop-toolbar">
+        <div class="shop-filters">
+          <button class="btn btn-primary filter-btn" data-filter="all">All</button>
+          <button class="btn btn-secondary filter-btn" data-filter="painting">Painting</button>
+          <button class="btn btn-secondary filter-btn" data-filter="drawing">Drawing</button>
+          <button class="btn btn-secondary filter-btn" data-filter="sculpting">Sculpting</button>
+          <button class="btn btn-secondary filter-btn" data-filter="crafting">Crafting</button>
+        </div>
+        <div class="shop-sort">
+          <label for="sort">Sort By:</label>
+          <select id="sort" class="input">
+            <option>Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest Arrivals</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <!-- Product 1 -->
+        <div class="card" data-category="painting">
+          <img src="assets/images/shop-acrylic-set.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge">Painting</span>
+            <h3 class="card-title">Professional Acrylic Set</h3>
+            <p class="card-desc">Set of 24 heavy-body acrylic colors.</p>
+            <div class="card-price">$65.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="card" data-category="drawing">
+          <img src="assets/images/shop-graphite-set.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-text-muted); color:white;">Drawing</span>
+            <h3 class="card-title">Graphite Sketching Set</h3>
+            <p class="card-desc">12 premium pencils (2H to 8B).</p>
+            <div class="card-price">$22.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="card" data-category="sculpting">
+          <img src="assets/images/shop-clay-block.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-primary); color:white;">Sculpting</span>
+            <h3 class="card-title">Air-Dry Clay Block</h3>
+            <p class="card-desc">5 lbs of smooth, natural grey clay.</p>
+            <div class="card-price">$18.50</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="card" data-category="crafting">
+          <img src="assets/images/shop-origami-paper.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-text); color:white;">Crafting</span>
+            <h3 class="card-title">Origami Paper Set</h3>
+            <p class="card-desc">500 sheets of colorful square paper.</p>
+            <div class="card-price">$12.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 5 -->
+        <div class="card" data-category="painting">
+          <img src="assets/images/shop-sable-brushes.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge">Painting</span>
+            <h3 class="card-title">Kolinsky Sable Brush Set</h3>
+            <p class="card-desc">3 ultra-fine detail brushes.</p>
+            <div class="card-price">$45.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 6 -->
+        <div class="card" data-category="drawing">
+          <img src="assets/images/shop-leather-sketchbook.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-text-muted); color:white;">Drawing</span>
+            <h3 class="card-title">Leather-bound Sketchbook</h3>
+            <p class="card-desc">100 pages of 120gsm toothy paper.</p>
+            <div class="card-price">$28.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 7 -->
+        <div class="card" data-category="sculpting">
+          <img src="assets/images/shop-wire-tools.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-primary); color:white;">Sculpting</span>
+            <h3 class="card-title">Wire Modeling Tools</h3>
+            <p class="card-desc">Set of 8 double-ended sculpting tools.</p>
+            <div class="card-price">$32.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 8 -->
+        <div class="card" data-category="crafting">
+          <img src="assets/images/shop-epoxy-resin.jpg" alt="Product">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-text); color:white;">Crafting</span>
+            <h3 class="card-title">Epoxy Resin Kit</h3>
+            <p class="card-desc">Clear cast resin with silicone molds.</p>
+            <div class="card-price">$55.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 9 -->
+        <div class="card" data-category="painting">
+          <img src="assets/images/shop-watercolor-pans.jpg" alt="Watercolor pan set and paint tubes">
+          <div class="card-content">
+            <span class="badge">Painting</span>
+            <h3 class="card-title">Watercolor Half-Pan Set</h3>
+            <p class="card-desc">24 artist-grade pans in a tin palette.</p>
+            <div class="card-price">$39.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 10 -->
+        <div class="card" data-category="drawing">
+          <img src="assets/images/shop-calligraphy-pen.jpg" alt="Brass calligraphy pen nib">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-text-muted); color:white;">Drawing</span>
+            <h3 class="card-title">Calligraphy Dip Pen Set</h3>
+            <p class="card-desc">Brass holder with 6 assorted nibs.</p>
+            <div class="card-price">$26.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 11 -->
+        <div class="card" data-category="sculpting">
+          <img src="assets/images/shop-glaze-trio.jpg" alt="Glazed stoneware bowl">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-primary); color:white;">Sculpting</span>
+            <h3 class="card-title">Stoneware Glaze Trio</h3>
+            <p class="card-desc">Food-safe satin glazes, cone 6.</p>
+            <div class="card-price">$34.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+        <!-- Product 12 -->
+        <div class="card" data-category="crafting">
+          <img src="assets/images/shop-yarn-bundle.jpg" alt="Balls of coloured wool yarn with knitting needles">
+          <div class="card-content">
+            <span class="badge" style="background-color:var(--clr-text); color:white;">Crafting</span>
+            <h3 class="card-title">Merino Wool Yarn Bundle</h3>
+            <p class="card-desc">10 skeins in a hand-picked colorway.</p>
+            <div class="card-price">$42.00</div>
+            <button class="btn btn-secondary add-to-cart" style="width:100%;"><i class="ph ph-shopping-cart"></i> Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div style="display:flex; justify-content:center; gap:8px; margin-top:var(--space-6);">
+        <button class="btn btn-secondary" style="padding:8px 16px;" disabled><i class="ph ph-caret-left"></i></button>
+        <button class="btn btn-primary" style="padding:8px 16px;">1</button>
+        <button class="btn btn-secondary" style="padding:8px 16px;">2</button>
+        <button class="btn btn-secondary" style="padding:8px 16px;">3</button>
+        <button class="btn btn-secondary" style="padding:8px 16px;"><i class="ph ph-caret-right"></i></button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo">
+            <i class="ph-fill ph-palette"></i> Artistry
+          </a>
+          <p style="color:var(--clr-text-muted); margin-bottom:var(--space-3);">Your creative hub for premium supplies
+            and inspiring workshops. Find your medium and let your creativity flow.</p>
+          <div class="social-links">
+            <a href="#" class="icon-btn" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Pinterest"><i class="ph-fill ph-pinterest-logo"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Shop</h3>
+          <div class="footer-links">
+            <a href="shop.html?medium=painting">Painting</a>
+            <a href="shop.html?medium=drawing">Drawing</a>
+            <a href="shop.html?medium=sculpting">Sculpting</a>
+            <a href="shop.html?medium=crafting">Crafting</a>
+            <a href="index.html#kits">Starter Kits</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="about.html">Our Story</a>
+            <a href="workshops.html">Workshops</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p style="color:var(--clr-text-muted); margin-bottom:var(--space-2); font-size:0.95rem;">Subscribe for
+            creative tips and workshop announcements.</p>
+          <!-- Mailchimp Placeholder -->
+          <form class="newsletter-form validate-form" novalidate>
+            <div class="input-group">
+              <input type="email" class="input" placeholder="Email address" required aria-label="Email Address">
+              <button type="submit" class="btn btn-primary" style="padding: 12px 16px;"><i
+                  class="ph ph-paper-plane-right"></i></button>
+            </div>
+            <div class="form-error"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Artistry Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

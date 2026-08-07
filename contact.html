@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Artistry</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#C86D3C">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+  <!-- Header Snippet -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo"><i class="ph-fill ph-palette"></i> Artistry</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="home2.html" class="nav-link">Home 2</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="workshops.html" class="nav-link">Workshops</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle desktop-theme-toggle"><i class="ph ph-moon"></i></button>
+        <button class="icon-btn rtl-toggle desktop-theme-toggle"><i class="ph ph-arrows-left-right"></i></button>
+        <a href="login.html" class="btn btn-primary nav-cta" style="padding: 8px 20px;">Login</a>
+        <button class="icon-btn menu-toggle"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-overlay"></div>
+  <aside class="nav-drawer">
+    <div class="drawer-header">
+      <a href="index.html" class="nav-logo"><i class="ph-fill ph-palette"></i> Artistry</a>
+      <button class="icon-btn close-drawer"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="drawer-toggles">
+      <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
+    <nav class="drawer-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="home2.html" class="nav-link">Home 2</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="workshops.html" class="nav-link">Workshops</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+    <div class="drawer-actions"><a href="login.html" class="btn btn-primary">Login</a></div>
+  </aside>
+
+  <div class="page-header">
+    <div class="hero-floats" aria-hidden="true">
+      <i class="ph-fill ph-palette"></i>
+      <i class="ph-fill ph-paint-brush"></i>
+      <i class="ph-fill ph-drop"></i>
+      <i class="ph-fill ph-paint-bucket"></i>
+      <i class="ph-fill ph-pencil"></i>
+      <i class="ph-fill ph-eyedropper"></i>
+    </div>
+    <div class="container hero-anim-fade-up">
+      <h1>Get in Touch</h1>
+      <p class="subtext" style="margin-bottom:0;">Have a question about a product or workshop? We're here to help.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container hero-anim-fade-up hero-anim-delay-1">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-6);">
+
+        <!-- Contact Form -->
+        <div style="flex:1.5; min-width:300px;">
+          <div class="card" style="align-items:stretch; text-align:left; padding:var(--space-4);">
+            <h2 style="text-align:left; margin-bottom:var(--space-4);">Send a Message</h2>
+
+            <!-- Formspree / Netlify placeholder -->
+            <form action="#" method="POST" class="validate-form" novalidate>
+              <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                <div class="form-group" style="flex:1; min-width:200px;">
+                  <label for="name">Name *</label>
+                  <input type="text" id="name" name="name" class="input" required>
+                  <div class="form-error">This field is required</div>
+                </div>
+                <div class="form-group" style="flex:1; min-width:200px;">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" class="input" required>
+                  <div class="form-error">Invalid email address</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="interest">Preferred Medium (Optional)</label>
+                <select id="interest" name="interest" class="input">
+                  <option value="">Select an option...</option>
+                  <option value="painting">Painting</option>
+                  <option value="drawing">Drawing</option>
+                  <option value="sculpting">Sculpting</option>
+                  <option value="crafting">Crafting</option>
+                  <option value="workshops">Workshops / Classes</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="workshop">Workshop Enquiry (Optional)</label>
+                <select id="workshop" name="workshop" class="input">
+                  <option value="">Select a workshop...</option>
+                  <option value="abstract-acrylics">Abstract Acrylics Masterclass</option>
+                  <option value="handbuilding-clay">Intro to Handbuilding Clay</option>
+                  <option value="figure-drawing">Figure Drawing for Beginners</option>
+                  <option value="watercolor-botanicals">Watercolor Botanicals</option>
+                  <option value="not-sure">Not sure yet — send me the schedule</option>
+                </select>
+              </div>
+
+              <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                <div class="form-group" style="flex:1; min-width:200px;">
+                  <label for="preferred-date">Preferred Date (Optional)</label>
+                  <input type="date" id="preferred-date" name="preferred-date" class="input">
+                </div>
+                <div class="form-group" style="flex:1; min-width:200px;">
+                  <label for="preferred-time">Preferred Time (Optional)</label>
+                  <select id="preferred-time" name="preferred-time" class="input">
+                    <option value="">Select a time...</option>
+                    <option value="weekday-morning">Weekday morning (10am &ndash; 1pm)</option>
+                    <option value="weekday-afternoon">Weekday afternoon (1pm &ndash; 5pm)</option>
+                    <option value="weekday-evening">Weekday evening (5pm &ndash; 7pm)</option>
+                    <option value="weekend">Weekend (10am &ndash; 5pm)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" class="input" rows="5" required
+                  style="resize:vertical;"></textarea>
+                <div class="form-error">This field is required</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Send Message</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div style="flex:1; min-width:300px; text-align:center;">
+          <div style="margin-bottom:var(--space-4);">
+            <h3 style="margin-bottom:8px;">Visit the Store</h3>
+            <p style="color:var(--clr-text-muted);">123 Artisan Ave<br>Creative District, CD 90210</p>
+          </div>
+          <div style="margin-bottom:var(--space-4);">
+            <h3 style="margin-bottom:8px;">Store Hours</h3>
+            <p style="color:var(--clr-text-muted);">Mon-Fri: 10am - 7pm<br>Sat-Sun: 10am - 5pm</p>
+          </div>
+          <div style="margin-bottom:var(--space-4);">
+            <h3 style="margin-bottom:8px;">Contact Details</h3>
+            <p style="color:var(--clr-text-muted);">Email: hello@artistry.com<br>Phone: (555) 123-4567</p>
+          </div>
+
+          <div style="margin-bottom:var(--space-4);">
+            <h3 style="margin-bottom:8px;">Follow Us</h3>
+            <p style="color:var(--clr-text-muted);">Studio shots, new arrivals, and workshop dates.</p>
+            <div class="social-links" style="justify-content:center;">
+              <a href="#" class="icon-btn" aria-label="Artistry on Instagram"><i
+                  class="ph-fill ph-instagram-logo"></i></a>
+              <a href="#" class="icon-btn" aria-label="Artistry on Facebook"><i
+                  class="ph-fill ph-facebook-logo"></i></a>
+              <a href="#" class="icon-btn" aria-label="Artistry on Pinterest"><i
+                  class="ph-fill ph-pinterest-logo"></i></a>
+            </div>
+          </div>
+
+          <!-- Map — swap the q= value for the real store address -->
+          <div class="map-embed">
+            <iframe src="https://www.google.com/maps?q=Beverly%20Hills%2C%20CA%2090210&amp;output=embed"
+              title="Map showing the Artistry store location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo">
+            <i class="ph-fill ph-palette"></i> Artistry
+          </a>
+          <p style="color:var(--clr-text-muted); margin-bottom:var(--space-3);">Your creative hub for premium supplies
+            and inspiring workshops. Find your medium and let your creativity flow.</p>
+          <div class="social-links">
+            <a href="#" class="icon-btn" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Pinterest"><i class="ph-fill ph-pinterest-logo"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Shop</h3>
+          <div class="footer-links">
+            <a href="shop.html?medium=painting">Painting</a>
+            <a href="shop.html?medium=drawing">Drawing</a>
+            <a href="shop.html?medium=sculpting">Sculpting</a>
+            <a href="shop.html?medium=crafting">Crafting</a>
+            <a href="index.html#kits">Starter Kits</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <a href="about.html">Our Story</a>
+            <a href="workshops.html">Workshops</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p style="color:var(--clr-text-muted); margin-bottom:var(--space-2); font-size:0.95rem;">Subscribe for
+            creative tips and workshop announcements.</p>
+          <!-- Mailchimp Placeholder -->
+          <form class="newsletter-form validate-form" novalidate>
+            <div class="input-group">
+              <input type="email" class="input" placeholder="Email address" required aria-label="Email Address">
+              <button type="submit" class="btn btn-primary" style="padding: 12px 16px;"><i
+                  class="ph ph-paper-plane-right"></i></button>
+            </div>
+            <div class="form-error"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Artistry Store. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
