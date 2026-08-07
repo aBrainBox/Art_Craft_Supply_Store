@@ -29,6 +29,12 @@
     margin-right: 0;
   }
 
+  /* Back-to-top mirrors to the opposite corner */
+  .back-to-top {
+    right: auto;
+    left: var(--space-3);
+  }
+
   /* Auth page toggles mirror to the opposite corner */
   .auth-toggles {
     right: auto;

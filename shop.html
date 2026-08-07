@@ -46,10 +46,6 @@
       <a href="index.html" class="nav-logo"><i class="ph-fill ph-palette"></i> Artistry</a>
       <button class="icon-btn close-drawer"><i class="ph ph-x"></i></button>
     </div>
-    <div class="drawer-toggles">
-      <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
-      <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
-    </div>
     <nav class="drawer-links">
       <a href="index.html" class="nav-link">Home</a>
       <a href="home2.html" class="nav-link">Home 2</a>
@@ -60,6 +56,10 @@
       <a href="contact.html" class="nav-link">Contact</a>
     </nav>
     <div class="drawer-actions"><a href="login.html" class="btn btn-primary">Login</a></div>
+    <div class="drawer-toggles">
+      <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
   </aside>
 
   <div class="page-header">
@@ -118,7 +118,7 @@
         <div class="card" data-category="drawing">
           <img src="assets/images/shop-graphite-set.jpg" alt="Product">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-text-muted); color:white;">Drawing</span>
+            <span class="badge badge-muted">Drawing</span>
             <h3 class="card-title">Graphite Sketching Set</h3>
             <p class="card-desc">12 premium pencils (2H to 8B).</p>
             <div class="card-price">$22.00</div>
@@ -130,7 +130,7 @@
         <div class="card" data-category="sculpting">
           <img src="assets/images/shop-clay-block.jpg" alt="Product">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-primary); color:white;">Sculpting</span>
+            <span class="badge badge-primary">Sculpting</span>
             <h3 class="card-title">Air-Dry Clay Block</h3>
             <p class="card-desc">5 lbs of smooth, natural grey clay.</p>
             <div class="card-price">$18.50</div>
@@ -142,7 +142,7 @@
         <div class="card" data-category="crafting">
           <img src="assets/images/shop-origami-paper.jpg" alt="Product">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-text); color:white;">Crafting</span>
+            <span class="badge badge-ink">Crafting</span>
             <h3 class="card-title">Origami Paper Set</h3>
             <p class="card-desc">500 sheets of colorful square paper.</p>
             <div class="card-price">$12.00</div>
@@ -166,7 +166,7 @@
         <div class="card" data-category="drawing">
           <img src="assets/images/shop-leather-sketchbook.jpg" alt="Product">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-text-muted); color:white;">Drawing</span>
+            <span class="badge badge-muted">Drawing</span>
             <h3 class="card-title">Leather-bound Sketchbook</h3>
             <p class="card-desc">100 pages of 120gsm toothy paper.</p>
             <div class="card-price">$28.00</div>
@@ -178,7 +178,7 @@
         <div class="card" data-category="sculpting">
           <img src="assets/images/shop-wire-tools.jpg" alt="Product">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-primary); color:white;">Sculpting</span>
+            <span class="badge badge-primary">Sculpting</span>
             <h3 class="card-title">Wire Modeling Tools</h3>
             <p class="card-desc">Set of 8 double-ended sculpting tools.</p>
             <div class="card-price">$32.00</div>
@@ -190,7 +190,7 @@
         <div class="card" data-category="crafting">
           <img src="assets/images/shop-epoxy-resin.jpg" alt="Product">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-text); color:white;">Crafting</span>
+            <span class="badge badge-ink">Crafting</span>
             <h3 class="card-title">Epoxy Resin Kit</h3>
             <p class="card-desc">Clear cast resin with silicone molds.</p>
             <div class="card-price">$55.00</div>
@@ -214,7 +214,7 @@
         <div class="card" data-category="drawing">
           <img src="assets/images/shop-calligraphy-pen.jpg" alt="Brass calligraphy pen nib">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-text-muted); color:white;">Drawing</span>
+            <span class="badge badge-muted">Drawing</span>
             <h3 class="card-title">Calligraphy Dip Pen Set</h3>
             <p class="card-desc">Brass holder with 6 assorted nibs.</p>
             <div class="card-price">$26.00</div>
@@ -226,7 +226,7 @@
         <div class="card" data-category="sculpting">
           <img src="assets/images/shop-glaze-trio.jpg" alt="Glazed stoneware bowl">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-primary); color:white;">Sculpting</span>
+            <span class="badge badge-primary">Sculpting</span>
             <h3 class="card-title">Stoneware Glaze Trio</h3>
             <p class="card-desc">Food-safe satin glazes, cone 6.</p>
             <div class="card-price">$34.00</div>
@@ -238,7 +238,7 @@
         <div class="card" data-category="crafting">
           <img src="assets/images/shop-yarn-bundle.jpg" alt="Balls of coloured wool yarn with knitting needles">
           <div class="card-content">
-            <span class="badge" style="background-color:var(--clr-text); color:white;">Crafting</span>
+            <span class="badge badge-ink">Crafting</span>
             <h3 class="card-title">Merino Wool Yarn Bundle</h3>
             <p class="card-desc">10 skeins in a hand-picked colorway.</p>
             <div class="card-price">$42.00</div>
@@ -319,6 +319,11 @@
       </div>
     </div>
   </footer>
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top">
+    <i class="ph ph-arrow-up" aria-hidden="true"></i>
+  </button>
+
   <script src="assets/js/main.js"></script>
 </body>
 

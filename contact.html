@@ -46,10 +46,6 @@
       <a href="index.html" class="nav-logo"><i class="ph-fill ph-palette"></i> Artistry</a>
       <button class="icon-btn close-drawer"><i class="ph ph-x"></i></button>
     </div>
-    <div class="drawer-toggles">
-      <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
-      <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
-    </div>
     <nav class="drawer-links">
       <a href="index.html" class="nav-link">Home</a>
       <a href="home2.html" class="nav-link">Home 2</a>
@@ -60,6 +56,10 @@
       <a href="contact.html" class="nav-link active">Contact</a>
     </nav>
     <div class="drawer-actions"><a href="login.html" class="btn btn-primary">Login</a></div>
+    <div class="drawer-toggles">
+      <button class="icon-btn theme-toggle"><i class="ph ph-moon"></i></button>
+      <button class="icon-btn rtl-toggle"><i class="ph ph-arrows-left-right"></i></button>
+    </div>
   </aside>
 
   <div class="page-header">
@@ -155,41 +155,63 @@
         </div>
 
         <!-- Contact Info -->
-        <div style="flex:1; min-width:300px; text-align:center;">
-          <div style="margin-bottom:var(--space-4);">
-            <h3 style="margin-bottom:8px;">Visit the Store</h3>
-            <p style="color:var(--clr-text-muted);">123 Artisan Ave<br>Creative District, CD 90210</p>
-          </div>
-          <div style="margin-bottom:var(--space-4);">
-            <h3 style="margin-bottom:8px;">Store Hours</h3>
-            <p style="color:var(--clr-text-muted);">Mon-Fri: 10am - 7pm<br>Sat-Sun: 10am - 5pm</p>
-          </div>
-          <div style="margin-bottom:var(--space-4);">
-            <h3 style="margin-bottom:8px;">Contact Details</h3>
-            <p style="color:var(--clr-text-muted);">Email: hello@artistry.com<br>Phone: (555) 123-4567</p>
-          </div>
+        <div style="flex:1; min-width:300px;">
+          <div class="contact-info">
+            <div class="info-block">
+              <span class="info-icon"><i class="ph ph-map-pin" aria-hidden="true"></i></span>
+              <h3>Visit the Store</h3>
+              <p>123 Artisan Ave<br>Creative District, CD 90210</p>
+            </div>
 
-          <div style="margin-bottom:var(--space-4);">
-            <h3 style="margin-bottom:8px;">Follow Us</h3>
-            <p style="color:var(--clr-text-muted);">Studio shots, new arrivals, and workshop dates.</p>
-            <div class="social-links" style="justify-content:center;">
-              <a href="#" class="icon-btn" aria-label="Artistry on Instagram"><i
-                  class="ph-fill ph-instagram-logo"></i></a>
-              <a href="#" class="icon-btn" aria-label="Artistry on Facebook"><i
-                  class="ph-fill ph-facebook-logo"></i></a>
-              <a href="#" class="icon-btn" aria-label="Artistry on Pinterest"><i
-                  class="ph-fill ph-pinterest-logo"></i></a>
+            <div class="info-block">
+              <span class="info-icon"><i class="ph ph-clock" aria-hidden="true"></i></span>
+              <h3>Store Hours</h3>
+              <p>Mon&ndash;Fri: 10am &ndash; 7pm<br>Sat&ndash;Sun: 10am &ndash; 5pm</p>
+            </div>
+
+            <div class="info-block">
+              <span class="info-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span>
+              <h3>Contact Details</h3>
+              <div class="info-lines">
+                <a href="mailto:hello@artistry.com"><i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                  hello@artistry.com</a>
+                <a href="tel:+15551234567"><i class="ph ph-phone" aria-hidden="true"></i> (555) 123-4567</a>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <span class="info-icon"><i class="ph ph-share-network" aria-hidden="true"></i></span>
+              <h3>Follow Us</h3>
+              <p>Studio shots, new arrivals, and workshop dates.</p>
+              <div class="social-links">
+                <a href="#" class="icon-btn" aria-label="Artistry on Instagram"><i
+                    class="ph-fill ph-instagram-logo"></i></a>
+                <a href="#" class="icon-btn" aria-label="Artistry on Facebook"><i
+                    class="ph-fill ph-facebook-logo"></i></a>
+                <a href="#" class="icon-btn" aria-label="Artistry on Pinterest"><i
+                    class="ph-fill ph-pinterest-logo"></i></a>
+              </div>
             </div>
           </div>
 
-          <!-- Map — swap the q= value for the real store address -->
-          <div class="map-embed">
-            <iframe src="https://www.google.com/maps?q=Beverly%20Hills%2C%20CA%2090210&amp;output=embed"
-              title="Map showing the Artistry store location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen></iframe>
-          </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Location -->
+  <!-- Map — swap the q= value for the real store address -->
+  <section class="section map-section">
+    <div class="container text-center">
+      <span class="eyebrow">Find Us</span>
+      <h2>Come Say Hello</h2>
+      <p class="section-subtitle">123 Artisan Ave, Creative District &mdash; five minutes from the Metro station.</p>
+
+      <div class="map-embed map-embed-wide">
+        <iframe src="https://www.google.com/maps?q=Beverly%20Hills%2C%20CA%2090210&amp;output=embed"
+          title="Map showing the Artistry store location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
       </div>
     </div>
   </section>
@@ -253,6 +275,11 @@
       </div>
     </div>
   </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Back to top">
+    <i class="ph ph-arrow-up" aria-hidden="true"></i>
+  </button>
 
   <script src="assets/js/main.js"></script>
 </body>

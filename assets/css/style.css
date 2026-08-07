@@ -727,11 +727,49 @@ a.card:hover .card-title {
   gap: var(--space-2);
 }
 
+/* Sits below the Login button, so the spacing hangs off the top */
 .drawer-toggles {
   display: flex;
   justify-content: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Back to top — sits under the navbar (z 100) and drawer (z 999/1000) */
+.back-to-top {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--clr-border);
+  border-radius: 50%;
+  background-color: var(--clr-surface);
+  color: var(--clr-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition),
+              background-color var(--transition-fast), border-color var(--transition-fast),
+              color var(--transition-fast);
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.back-to-top:hover {
+  background-color: var(--clr-primary);
+  border-color: var(--clr-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 /* Footer */
@@ -801,6 +839,76 @@ a.card:hover .card-title {
 .social-links .icon-btn {
   border-color: var(--clr-border);
 }
+/* Contact info cards — even rhythm instead of ad-hoc margins, with an icon per block */
+.contact-info {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.info-block {
+  padding: var(--space-3);
+  background-color: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-xs);
+  text-align: center;
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+.info-block:hover {
+  transform: translateY(-3px);
+  border-color: var(--clr-border-strong);
+  box-shadow: var(--shadow-sm);
+}
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background-color: var(--clr-primary-soft);
+  color: var(--clr-primary);
+  font-size: 1.25rem;
+}
+/* The global h3 size is display-scale — far too large for a field label */
+.info-block h3 {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.info-block p {
+  margin: 0;
+  color: var(--clr-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.info-block .social-links {
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+.info-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.info-lines a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--clr-text-muted);
+  font-size: 0.9375rem;
+}
+.info-lines a:hover {
+  color: var(--clr-primary);
+}
+.info-lines i {
+  color: var(--clr-primary);
+  font-size: 1rem;
+}
+
 /* Embedded map — the wrapper does the rounding, since iframes ignore overflow clipping oddly */
 .map-embed {
   width: 100%;
@@ -816,6 +924,19 @@ a.card:hover .card-title {
   width: 100%;
   height: 100%;
   border: 0;
+}
+/* Standalone map section — taller, since it now spans the full container */
+.map-section {
+  padding-top: 0;
+}
+.map-embed-wide {
+  height: 420px;
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 768px) {
+  .map-embed-wide {
+    height: 320px;
+  }
 }
 
 .newsletter-form {
@@ -986,6 +1107,33 @@ a.card:hover .card-title {
   letter-spacing: 0.12em;
   margin-bottom: var(--space-2);
   white-space: nowrap;
+}
+
+/* Category badge variants. The foreground flips with the theme — hardcoding
+   `color: white` against a themed background is what broke contrast in dark mode. */
+.badge-ink {
+  background-color: var(--clr-secondary);
+  color: #F6F3ED;
+}
+[data-theme="dark"] .badge-ink {
+  background-color: #F6F3ED;
+  color: var(--clr-secondary);
+}
+.badge-muted {
+  background-color: var(--clr-text-muted);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .badge-muted {
+  background-color: var(--clr-text-muted);
+  color: var(--clr-secondary);
+}
+.badge-primary {
+  background-color: var(--clr-primary-hover);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .badge-primary {
+  background-color: var(--clr-primary);
+  color: var(--clr-secondary);
 }
 
 /* Badge sitting directly on a card — float it over the image as a glass chip */
@@ -2044,13 +2192,7 @@ select.input {
   }
   .cta-banner-content { max-width: none; }
   .cta-banner-actions .btn { flex: 1 1 auto; justify-content: center; }
-  .footer-grid { grid-template-columns: 1fr; text-align: center; }
-  .footer-col h3 { text-align: center; }
-  .footer-col p { text-align: center; }
-  .footer-links, .social-links, .newsletter-form {
-    align-items: center;
-    justify-content: center;
-  }
+  /* .footer-grid stays 2x2 here — it stacks to one column at 480px below */
   .footer-links a:hover { transform: none; }
   /* .grid-4, .grid-3 and .grid-2 all stay 2-up here — they drop to one column at 480px below */
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -2080,6 +2222,14 @@ select.input {
   .grid-4 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
+  /* Footer stacks and centres only once it is a single column */
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-col h3 { text-align: center; }
+  .footer-col p { text-align: center; }
+  .footer-links, .social-links, .newsletter-form {
+    align-items: center;
+    justify-content: center;
+  }
   /* Single column — undo the centred odd-item treatment */
   .grid-3 > :last-child:nth-child(odd) {
     grid-column: auto;

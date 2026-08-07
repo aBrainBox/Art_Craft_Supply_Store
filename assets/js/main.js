@@ -219,6 +219,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Back to Top — appears once you are well down the page
+  const backToTop = document.querySelector('.back-to-top');
+
+  if (backToTop) {
+    const syncBackToTop = () => {
+      backToTop.classList.toggle('is-visible', window.scrollY > 400);
+    };
+    syncBackToTop();
+    window.addEventListener('scroll', syncBackToTop, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+
   // Password show/hide toggle
   document.querySelectorAll('.password-toggle').forEach(btn => {
     btn.addEventListener('click', () => {
