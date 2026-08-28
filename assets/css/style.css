@@ -15,10 +15,11 @@
   --clr-hairline: rgba(22, 33, 44, 0.06);
 
   /* Brand Colors */
-  --clr-primary: #C86D3C; /* Burnt Ochre */
-  --clr-primary-hover: #B15A2C;
-  --clr-primary-soft: rgba(200, 109, 60, 0.10);
-  --clr-primary-glow: rgba(200, 109, 60, 0.28);
+  --clr-primary: #B25C22; /* Burnt Ochre — darkened for 4.6:1 on white */
+  --clr-primary-hover: #96491A;
+  --clr-primary-soft: rgba(178, 92, 34, 0.10);
+  --clr-primary-glow: rgba(178, 92, 34, 0.28);
+  --clr-on-primary: #FFFFFF; /* text/icon color on primary fills */
   --clr-secondary: #16212C; /* Deep Ink */
   --clr-accent: #C4CBBB; /* Clay / Sage */
   --clr-accent-deep: #8E9A83;
@@ -76,6 +77,7 @@
 
   --clr-primary: #E08A4F;
   --clr-primary-hover: #EC9A62;
+  --clr-on-primary: #16212C; /* ink on the light ochre fill — 6.1:1 */
   --clr-primary-soft: rgba(224, 138, 79, 0.14);
   --clr-primary-glow: rgba(224, 138, 79, 0.30);
   --clr-accent: #A8B49C;
@@ -144,6 +146,38 @@ body::after {
 /* Auth pages no padding top */
 body.auth-page-body {
   padding-top: 0;
+  /* Nothing on these pages extends sideways, so never reserve a horizontal bar. */
+  overflow-x: hidden;
+}
+
+/* Auth pages hide the scrollbar chrome but stay scrollable — wheel, trackpad,
+   touch, arrow keys, Page Up/Down and tab-to-focus all still reach the content.
+   The viewport scrollbar belongs to the root element, so the :has() rule is what
+   actually does the work; the body rules cover engines that resolve it there. */
+html:has(> body.auth-page-body) {
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* legacy Edge */
+}
+html:has(> body.auth-page-body)::-webkit-scrollbar,
+body.auth-page-body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;              /* Chrome, Safari */
+}
+body.auth-page-body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* The shared entrance animation starts the card 30px lower and only then slides it
+   up. On a full-height centred shell that overhang counts as scrollable overflow,
+   so the card fades in place here instead of travelling. */
+.auth-page .hero-anim-fade-up {
+  transform: none;
+  animation-name: fadeIn;
+}
+@keyframes fadeIn {
+  to { opacity: 1; }
 }
 
 img, picture, svg, video {
@@ -164,7 +198,7 @@ ul, ol {
 
 ::selection {
   background-color: var(--clr-primary);
-  color: #fff;
+  color: var(--clr-on-primary);
 }
 
 :focus-visible {
@@ -359,7 +393,7 @@ p {
 .read-more:hover {
   background-color: var(--clr-primary);
   border-color: var(--clr-primary);
-  color: #FFFFFF;
+  color: var(--clr-on-primary);
 }
 .card:hover .read-more i,
 .read-more:hover i {
@@ -383,7 +417,7 @@ p {
 .btn-primary {
   background-image: linear-gradient(175deg, var(--clr-primary), var(--clr-primary-hover));
   background-color: var(--clr-primary);
-  color: #fff !important;
+  color: var(--clr-on-primary) !important;
   box-shadow: var(--shadow-primary), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 .btn-primary:hover {
@@ -768,17 +802,19 @@ a.card:hover .card-title {
 .back-to-top:hover {
   background-color: var(--clr-primary);
   border-color: var(--clr-primary);
-  color: #FFFFFF;
+  color: var(--clr-on-primary);
   transform: translateY(-2px);
 }
 
 /* Footer */
+/* No top margin: the last section already ends on a full --space-8 of padding, so a
+   margin here stacked a second gap on top of it — and on pages whose final section
+   is tinted it opened a stripe of page background above the footer. */
 .footer {
   position: relative;
   background-color: var(--clr-surface-2);
   border-top: 1px solid var(--clr-border);
-  padding: var(--space-8) 0 var(--space-3);
-  margin-top: var(--space-8);
+  padding: var(--space-6) 0 var(--space-3);
 }
 .footer::before {
   content: '';
@@ -1033,11 +1069,25 @@ a.card:hover .card-title {
   transform: none;
 }
 
+/* Both home heroes share one height so index and home2 open at the same scale,
+   regardless of how much copy each one carries. */
+.hero-section,
+.hero-section-split {
+  display: flex;
+  align-items: center;
+  min-height: min(88vh, 940px);
+  padding-top: 140px;
+  padding-bottom: var(--space-8);
+}
+.hero-section > .container,
+.hero-section-split > .container {
+  width: 100%;
+}
+
 /* Hero photo wash — the overlay pair tunes how much of the photo reads through */
 .hero-section {
   position: relative;
   overflow: hidden;
-  padding-top: 120px;
   --hero-overlay-top: rgba(250, 247, 241, 0.70);
   --hero-overlay-bottom: rgba(250, 247, 241, 0.86);
   background-image:
@@ -1129,7 +1179,7 @@ a.card:hover .card-title {
 }
 .badge-primary {
   background-color: var(--clr-primary-hover);
-  color: #FFFFFF;
+  color: var(--clr-on-primary);
 }
 [data-theme="dark"] .badge-primary {
   background-color: var(--clr-primary);
@@ -1151,8 +1201,11 @@ a.card:hover .card-title {
 }
 
 /* Auth Pages Specific */
+/* dvh keeps the shell exactly one viewport tall on mobile, where 100vh measures the
+   URL-bar-expanded height and forces a scrollbar that has nothing to scroll to. */
 .auth-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1413,7 +1466,10 @@ a.card:hover .card-title {
 /* Page Headers */
 .page-header {
   position: relative;
-  padding: var(--space-8) 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  min-height: min(52vh, 520px);
+  padding: 152px 0 var(--space-6);
   background-color: var(--clr-bg-tint);
   border-bottom: 1px solid var(--clr-border);
   text-align: center;
@@ -1441,6 +1497,7 @@ a.card:hover .card-title {
 .page-header > .container {
   position: relative;
   z-index: 1;
+  width: 100%;
 }
 
 /* Art tools drifting behind the page title. Kept to the outer margins so they
@@ -1492,7 +1549,7 @@ a.card:hover .card-title {
   position: relative;
   background-color: var(--clr-secondary);
   background-image:
-    radial-gradient(50rem 30rem at 15% 0%, rgba(200, 109, 60, 0.28), transparent 60%),
+    radial-gradient(50rem 30rem at 15% 0%, rgba(178, 92, 34, 0.28), transparent 60%),
     radial-gradient(40rem 26rem at 88% 100%, rgba(196, 203, 187, 0.16), transparent 62%);
   color: #F6F3ED;
   overflow: hidden;
@@ -1655,36 +1712,25 @@ a.card:hover .card-title {
 .card:hover .team-photo img {
   transform: scale(1.06);
 }
+/* Sits below the portrait on the card surface — over the photo the icons had no
+   reliable contrast, and they were hover-only, so touch users never saw them. */
 .team-social {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 3;
   display: flex;
   justify-content: center;
   gap: var(--space-1);
-  padding: var(--space-2);
-  background: linear-gradient(to top, rgba(16, 24, 33, 0.82), rgba(16, 24, 33, 0));
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity var(--transition), transform var(--transition);
-}
-.card:hover .team-social,
-.card:focus-within .team-social {
-  opacity: 1;
-  transform: none;
+  padding-bottom: var(--space-2);
 }
 .team-social .icon-btn {
   width: 38px;
   height: 38px;
   font-size: 1.0625rem;
-  color: #F6F3ED;
+  border-color: var(--clr-border);
+  color: var(--clr-text-muted);
 }
 .team-social .icon-btn:hover {
   background-color: var(--clr-primary);
   border-color: transparent;
-  color: #FFFFFF;
+  color: var(--clr-on-primary);
 }
 .team-role {
   font-family: var(--font-heading);
@@ -1696,8 +1742,10 @@ a.card:hover .card-title {
 }
 
 /* CTA Banner — studio photo behind an ink wash that keeps the copy readable */
+/* The banner is a floating card, so it needs air between it and the tinted
+   kits section that ends right above it — but less than a full section rhythm. */
 .cta-section {
-  padding-top: 0;
+  padding-top: var(--space-6);
 }
 .cta-banner {
   position: relative;
@@ -1721,7 +1769,7 @@ a.card:hover .card-title {
     linear-gradient(180deg,
       rgba(16, 24, 33, 0.84) 0%,
       rgba(16, 24, 33, 0.90) 100%),
-    radial-gradient(44rem 26rem at 50% 6%, rgba(200, 109, 60, 0.30), transparent 66%);
+    radial-gradient(44rem 26rem at 50% 6%, rgba(178, 92, 34, 0.30), transparent 66%);
 }
 .cta-banner-content {
   max-width: 44rem;
@@ -1792,11 +1840,18 @@ a.card:hover .card-title {
   color: var(--clr-primary);
   background-color: var(--clr-primary-soft);
 }
+/* Follows the same convention as the other icon affordances on the site: muted at
+   rest, primary once the row is engaged. The flat ochre caret washed out against
+   the warm surface and the peach hover fill. */
 .faq-question i {
   flex-shrink: 0;
-  color: var(--clr-primary);
+  color: var(--clr-text-muted);
   font-size: 1.125rem;
-  transition: transform var(--transition-fast);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+.faq-question:hover i,
+.faq-item[open] .faq-question i {
+  color: var(--clr-primary);
 }
 .faq-item[open] .faq-question i {
   transform: rotate(180deg);
@@ -1957,6 +2012,96 @@ a.card:hover .card-title {
   font-size: 1rem;
   transition: transform var(--transition-fast);
 }
+
+/* Topic cards — numbered, left-aligned and clickable, so the blog's topic index
+   reads as a route into the archive rather than another icon-and-blurb trio. */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  text-align: left;
+}
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  background-color: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  text-decoration: none;
+  color: inherit;
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+.topic-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--clr-primary);
+  box-shadow: var(--shadow-sm);
+}
+.topic-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--clr-hairline);
+}
+.topic-num {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 540;
+  line-height: 1;
+  color: var(--clr-primary);
+}
+.topic-count {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+}
+/* The global h3 is display-scale — far too large inside a card this size */
+.topic-card h3 {
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.topic-card p {
+  margin: 0 0 var(--space-3);
+  color: var(--clr-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+/* Pins the link to the bottom so it lines up across cards of unequal copy */
+.topic-card .explore-link {
+  margin-top: auto;
+}
+.topic-card:hover .explore-link i {
+  transform: translateX(4px);
+}
+/* The whole card is the hover target here, so the link keeps its arrow but drops
+   the sliding underline it carries elsewhere. */
+.topic-card .explore-link::after {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+  /* Odd card out: span the row, then size it to one column so it centres. */
+  .topic-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - (var(--space-3) / 2));
+  }
+}
+
+@media (max-width: 560px) {
+  .topic-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .topic-card:last-child { width: auto; }
+}
 .explore-link::after {
   content: '';
   position: absolute;
@@ -1987,6 +2132,10 @@ a.card:hover .card-title {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2);
+}
+/* Both CTAs match the wider label so the pair reads as one unit, stacked or inline. */
+.hero-actions .btn {
+  min-width: min(210px, 100%);
 }
 /* On small phones they stack full-width, so both read as the same size */
 @media (max-width: 480px) {
@@ -2173,11 +2322,24 @@ select.input {
     margin-left: auto;
     margin-right: auto;
   }
+  /* These two category grids read too cramped inside the 760px cap at this width —
+     let them use the full container and tighten the gutters. */
+  .section-tight-1024 .grid-4 { max-width: none; }
   .split { grid-template-columns: 1fr; gap: var(--space-4); }
   :root { --space-8: 88px; }
 }
 
+/* Tighter gutters for those grids only in the tablet-landscape band; below 769px the
+   global .container padding takes over again. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section-tight-1024 .container { padding: 0 var(--space-2); }
+}
+
 @media (max-width: 768px) {
+  /* Viewport-height heroes turn into dead space on phones — let content set the height. */
+  .hero-section,
+  .hero-section-split { min-height: 0; padding-top: 120px; }
+  .page-header { min-height: 0; padding-top: 128px; }
   .container { padding: 0 var(--space-3); }
   h1 { font-size: clamp(2.25rem, 9vw, 2.75rem); }
   h2 { font-size: clamp(1.75rem, 7vw, 2.125rem); }
@@ -2188,7 +2350,7 @@ select.input {
       linear-gradient(180deg,
         rgba(16, 24, 33, 0.88) 0%,
         rgba(16, 24, 33, 0.92) 100%),
-      radial-gradient(24rem 16rem at 50% 4%, rgba(200, 109, 60, 0.30), transparent 64%);
+      radial-gradient(24rem 16rem at 50% 4%, rgba(178, 92, 34, 0.30), transparent 64%);
   }
   .cta-banner-content { max-width: none; }
   .cta-banner-actions .btn { flex: 1 1 auto; justify-content: center; }
