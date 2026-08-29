@@ -15,10 +15,10 @@
   --clr-hairline: rgba(22, 33, 44, 0.06);
 
   /* Brand Colors */
-  --clr-primary: #B25C22; /* Burnt Ochre — darkened for 4.6:1 on white */
-  --clr-primary-hover: #96491A;
-  --clr-primary-soft: rgba(178, 92, 34, 0.10);
-  --clr-primary-glow: rgba(178, 92, 34, 0.28);
+  --clr-primary: #A8541E; /* Burnt Ochre — 5.3:1 with white, 4.9:1 as text on the page */
+  --clr-primary-hover: #8C4416;
+  --clr-primary-soft: rgba(168, 84, 30, 0.10);
+  --clr-primary-glow: rgba(168, 84, 30, 0.28);
   --clr-on-primary: #FFFFFF; /* text/icon color on primary fills */
   --clr-secondary: #16212C; /* Deep Ink */
   --clr-accent: #C4CBBB; /* Clay / Sage */
@@ -439,6 +439,27 @@ p {
   color: var(--clr-bg);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
+}
+
+/* Home page secondary buttons — the shared outline is --clr-border-strong, which is
+   a 16%-alpha hairline meant for card edges. As a *control* boundary it lands near
+   1.3:1 against the page and is the only thing marking the button, so it fails the
+   3:1 WCAG 1.4.11 minimum for UI components. A muted-ink border reads as a real
+   control at ~4.9:1 while staying quieter than the primary fill beside it. */
+.home-page .btn-secondary,
+.hero-section-split .btn-secondary {
+  border-color: var(--clr-text-muted);
+}
+.home-page .btn-secondary:hover,
+.hero-section-split .btn-secondary:hover {
+  border-color: var(--clr-text);
+}
+/* Over the CTA banner's ink wash the white outline sat at ~2.6:1 — still short. */
+.home-page .section-ink .btn-secondary {
+  border-color: rgba(246, 243, 237, 0.62);
+}
+.home-page .section-ink .btn-secondary:hover {
+  border-color: #F6F3ED;
 }
 
 /* Cards - Global Rules */
@@ -1549,7 +1570,7 @@ a.card:hover .card-title {
   position: relative;
   background-color: var(--clr-secondary);
   background-image:
-    radial-gradient(50rem 30rem at 15% 0%, rgba(178, 92, 34, 0.28), transparent 60%),
+    radial-gradient(50rem 30rem at 15% 0%, rgba(168, 84, 30, 0.28), transparent 60%),
     radial-gradient(40rem 26rem at 88% 100%, rgba(196, 203, 187, 0.16), transparent 62%);
   color: #F6F3ED;
   overflow: hidden;
@@ -1769,7 +1790,7 @@ a.card:hover .card-title {
     linear-gradient(180deg,
       rgba(16, 24, 33, 0.84) 0%,
       rgba(16, 24, 33, 0.90) 100%),
-    radial-gradient(44rem 26rem at 50% 6%, rgba(178, 92, 34, 0.30), transparent 66%);
+    radial-gradient(44rem 26rem at 50% 6%, rgba(168, 84, 30, 0.30), transparent 66%);
 }
 .cta-banner-content {
   max-width: 44rem;
@@ -2075,9 +2096,11 @@ a.card:hover .card-title {
   font-size: 0.9375rem;
   line-height: 1.7;
 }
-/* Pins the link to the bottom so it lines up across cards of unequal copy */
+/* Pins the link to the bottom so it lines up across cards of unequal copy, and
+   centres it in the card regardless of the left-aligned copy above. */
 .topic-card .explore-link {
   margin-top: auto;
+  align-self: center;
 }
 .topic-card:hover .explore-link i {
   transform: translateX(4px);
@@ -2350,7 +2373,7 @@ select.input {
       linear-gradient(180deg,
         rgba(16, 24, 33, 0.88) 0%,
         rgba(16, 24, 33, 0.92) 100%),
-      radial-gradient(24rem 16rem at 50% 4%, rgba(178, 92, 34, 0.30), transparent 64%);
+      radial-gradient(24rem 16rem at 50% 4%, rgba(168, 84, 30, 0.30), transparent 64%);
   }
   .cta-banner-content { max-width: none; }
   .cta-banner-actions .btn { flex: 1 1 auto; justify-content: center; }
